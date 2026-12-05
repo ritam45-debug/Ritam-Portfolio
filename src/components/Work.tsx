@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { ArrowRight, Download, ExternalLink, FileBarChart2, FileText, LayoutDashboard, Presentation } from "lucide-react";
-import { blueStar, eternal, fadm, pidilite } from "../content/work";
+import { ArrowRight, Download, ExternalLink, FileBarChart2, FileText, Gauge, LayoutDashboard, MonitorPlay, Presentation } from "lucide-react";
+import { blueStar, creditRisk, eternal, fadm, pidilite } from "../content/work";
 import summaryImg from "../assets/bluestar-summary.jpg";
 import eternalImg from "../assets/eternal-summary.jpg";
 import pidiliteImg from "../assets/pidilite-summary.jpg";
+import creditImg from "../assets/credit-risk-summary.jpg";
 import coverImg from "../assets/fadm/slide-06.jpg";
 import { SectionHeader } from "./ui";
 import { Segmented, spotMove } from "./work/shared";
@@ -11,9 +12,16 @@ import { BlueStarPanel } from "./work/BlueStarPanel";
 import { FadmPanel } from "./work/FadmPanel";
 import { EternalPanel } from "./work/EternalPanel";
 import { PidilitePanel } from "./work/PidilitePanel";
+import { CreditRiskPanel } from "./work/CreditRiskPanel";
 
 const base = import.meta.env.BASE_URL;
-const PROJECTS = [
+type Project = { id: string; title: string; kind: string; ownership: string; blurb: string; img: string; icon: typeof FileBarChart2; imgPos: string; pdf: string; pdfLabel: string; portrait: boolean; app?: boolean };
+const PROJECTS: Project[] = [
+  {
+    id: creditRisk.id, title: creditRisk.title, kind: creditRisk.kind, ownership: creditRisk.ownership, blurb: creditRisk.blurb,
+    img: creditImg, icon: Gauge, imgPos: "object-top",
+    pdf: creditRisk.appUrl, pdfLabel: "Live app on Hugging Face Spaces", portrait: true, app: true,
+  },
   {
     id: pidilite.id, title: pidilite.title, kind: pidilite.kind, ownership: pidilite.ownership, blurb: pidilite.blurb,
     img: pidiliteImg, icon: FileBarChart2, imgPos: "object-top",
@@ -55,7 +63,7 @@ export function Work() {
           id="work-h"
           code="§ 03 · Projects"
           title="Equity research and financial analysis"
-          lede="Four pieces of work, each shown as a live dashboard alongside the original file. Pick a project, switch between the dashboard and the original, and hover any chart for exact figures."
+          lede="Five pieces of work, each shown as a live dashboard alongside the original file or app. Pick a project, switch between the dashboard and the original, and hover any chart for exact figures."
         />
 
         <div role="tablist" aria-label="Projects" className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
@@ -69,7 +77,7 @@ export function Work() {
                 onMouseMove={spotMove}
                 className={`spot group reveal relative flex min-w-0 gap-4 overflow-hidden rounded-2xl p-4 transition-[box-shadow,border-color,transform] duration-300 will-change-transform sm:p-5 ${on ? "edge shadow-[0_24px_60px_-30px_var(--accent)]" : "border border-line bg-surface/60 hover:-translate-y-0.5 hover:border-accent/50"}`}
               >
-                <button type="button" onClick={() => pick(i, "original")} className="relative z-10 hidden h-28 w-36 shrink-0 overflow-hidden rounded-lg border border-line sm:block" aria-label={`Open the original file for ${proj.title}`}>
+                <button type="button" onClick={() => pick(i, "original")} className="relative z-10 hidden h-28 w-36 shrink-0 overflow-hidden rounded-lg border border-line sm:block" aria-label={proj.app ? `Open the live app for ${proj.title}` : `Open the original file for ${proj.title}`}>
                   <img src={proj.img} alt="" className={`h-full w-full object-cover ${proj.imgPos} transition-transform duration-700 group-hover:scale-110`} />
                 </button>
                 <div className="min-w-0 flex-1">
@@ -91,10 +99,10 @@ export function Work() {
                       <LayoutDashboard size={14} /> Dashboard <ArrowRight size={13} />
                     </button>
                     <button type="button" onClick={() => pick(i, "original")} className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors ${on && view === "original" ? "text-accent" : "text-fg hover:text-accent"}`}>
-                      <FileText size={14} /> Original file
+                      {proj.app ? <><MonitorPlay size={14} /> Live app</> : <><FileText size={14} /> Original file</>}
                     </button>
                     <a href={proj.pdf} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-                      <ExternalLink size={13} /> Open PDF
+                      <ExternalLink size={13} /> {proj.app ? "Open app" : "Open PDF"}
                     </a>
                   </div>
                 </div>
@@ -107,11 +115,11 @@ export function Work() {
         <div role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} key={p.id} className="rise mt-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <p className="max-w-[70ch] text-muted">{p.blurb}</p>
-            <Segmented label="Show" value={view} onChange={setView} options={[{ id: "dashboard", label: "Interactive dashboard" }, { id: "original", label: "Original file" }]} />
+            <Segmented label="Show" value={view} onChange={setView} options={[{ id: "dashboard", label: "Interactive dashboard" }, { id: "original", label: p.app ? "Live app" : "Original file" }]} />
           </div>
 
           {view === "dashboard" ? (
-            [<PidilitePanel key="p" />, <BlueStarPanel key="b" />, <EternalPanel key="e" />, <FadmPanel key="f" />][active]
+            [<CreditRiskPanel key="c" />, <PidilitePanel key="p" />, <BlueStarPanel key="b" />, <EternalPanel key="e" />, <FadmPanel key="f" />][active]
           ) : (
             <div className="fade-in grid gap-4">
               <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-4">
@@ -120,10 +128,17 @@ export function Work() {
                 <a href={p.pdf} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-accent to-accent-2 px-4 py-2 text-sm font-semibold text-accent-ink">
                   <ExternalLink size={14} /> Open in new tab
                 </a>
-                <a href={p.pdf} download className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm text-fg hover:border-accent">
-                  <Download size={14} /> Download
-                </a>
+                {!p.app && (
+                  <a href={p.pdf} download className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm text-fg hover:border-accent">
+                    <Download size={14} /> Download
+                  </a>
+                )}
               </div>
+              {p.app ? (
+                <div className="h-[85vh] overflow-hidden rounded-2xl border border-line bg-white">
+                  <iframe src={p.pdf} title={`${p.title}, live app`} loading="lazy" className="h-full w-full" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups" />
+                </div>
+              ) : (
               <div className={`overflow-hidden rounded-2xl border border-line bg-surface-2 ${p.portrait ? "h-[85vh]" : "h-[70vh]"}`}>
                 <object data={`${p.pdf}#view=FitH`} type="application/pdf" className="h-full w-full" aria-label={`${p.title}, original PDF`}>
                   <div className="grid h-full place-items-center p-6 text-center">
@@ -135,6 +150,7 @@ export function Work() {
                   </div>
                 </object>
               </div>
+              )}
             </div>
           )}
         </div>

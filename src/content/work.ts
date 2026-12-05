@@ -274,3 +274,41 @@ export const pidilite = {
     "Concall: Pidilite Q4 FY26 earnings call",
   ],
 };
+
+// ─────────────────────────────────────────────────────────────
+// CREDIT RISK SIMULATOR — Ritam's live Hugging Face Space (static app).
+// Coefficients, score mapping, decision rules and the profit formula are copied from the app's own source.
+// ─────────────────────────────────────────────────────────────
+export const creditRisk = {
+  id: "credit-risk",
+  title: "Credit Risk Simulator",
+  kind: "Credit risk · Logistic-regression scorecard & loan profitability",
+  ownership: "Individual work · Live app",
+  blurb:
+    "A live credit-underwriting tool: enter an applicant's income, debts, credit use and payment habits, and a logistic-regression model returns a probability of default, a 300–900 credit score, an approve/reject decision and the loan's expected net profit for the bank.",
+  appUrl: "https://ritamprojects-ritam-credit-risk-simulator.static.hf.space/index.html",
+  spaceUrl: "https://huggingface.co/spaces/RitamProjects/ritam-credit-risk-simulator",
+  auc: 72.88,
+  intercept: -3.348153,
+  coefficients: [
+    { key: "dti", label: "Debt-to-income (EMI ÷ income)", beta: 3.491054 },
+    { key: "cu", label: "Credit utilisation (used ÷ limit)", beta: 2.79794 },
+    { key: "late", label: "Late payments, last 6 months", beta: 0.732953 },
+    { key: "alerts", label: "Low-balance alerts", beta: 0.275887 },
+    { key: "lti", label: "Loan-to-income (loan ÷ annual income)", beta: 0.061151 },
+    { key: "util", label: "On-time utility bills (%)", beta: -0.027229 },
+  ],
+  score: { offset: 427.1253, factor: 57.7078, min: 300, max: 900 },
+  bands: [
+    { from: 300, to: 549, label: "Unsafe", decision: "Auto-reject", tone: "neg" },
+    { from: 550, to: 624, label: "Moderate", decision: "Approve at +2% APR", tone: "warn" },
+    { from: 625, to: 900, label: "Safe", decision: "Auto-approve at 11% APR", tone: "pos" },
+  ],
+  defaults: { lgd: 60, nim: 11, util: 85, late: 0, alerts: 1 },
+  features: [
+    "Applicant financials (₹): monthly income, existing EMI, total credit limit, credit used, loan requested (EAD)",
+    "Behaviour: late payments in the last 6 months, on-time utility bills (%), low-balance alerts",
+    "Bank assumptions: loss given default (LGD) and net interest margin (NIM)",
+    "Saves each evaluation to a records table that downloads as CSV",
+  ],
+};
