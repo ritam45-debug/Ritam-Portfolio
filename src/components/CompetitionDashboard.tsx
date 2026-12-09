@@ -87,7 +87,7 @@ export function CompetitionDashboard() {
         <SectionHeader
           id="comp-h"
           code="§ 05 · Competition record"
-          title={`${competitions.length} competitions, May to November 2026`}
+          title={`${competitions.length} competitions, May to December 2026`}
           lede="Case competitions, quizzes and business challenges hosted by IIMs, IITs, B-schools and companies. Use the filters to slice the record; every chart and the table below update together."
         />
 

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// COMPETITION RECORD — source: CASE_COMPS.xlsx (Sheet1, Nov 2026 update), 74 entries.
+// COMPETITION RECORD — source: CASE_COMPS.xlsx (Sheet1, Dec 2026 update), 94 entries.
 // Names, teammates, results, organisers and months are copied from the sheet
 // (capitalisation tidied only). `host` and `type` are CLASSIFICATIONS added for
 // the dashboard, not columns in the sheet; change any that are wrong.
@@ -11,7 +11,7 @@
 export type Result = "R1" | "R2" | "R3" | "SEMI" | "FINALS" | "4TH" | "3RD" | "2ND" | "WINNER";
 export type Host = "premier" | "bschool" | "corporate" | "platform" | "campus";
 export type EventType = "case" | "quiz" | "other";
-export type Month = "May" | "June" | "July" | "August" | "September" | "October" | "November";
+export type Month = "May" | "June" | "July" | "August" | "September" | "October" | "November" | "December";
 
 export interface Competition {
   id: number;
@@ -58,7 +58,7 @@ export const HOST_LABELS: Record<Host, string> = {
 
 export const TYPE_LABELS: Record<EventType, string> = { case: "Case & business", quiz: "Quiz", other: "Other events" };
 
-export const MONTHS: Month[] = ["May", "June", "July", "August", "September", "October", "November"];
+export const MONTHS: Month[] = ["May", "June", "July", "August", "September", "October", "November", "December"];
 
 const t = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
 const SOLO: string[] = [];
@@ -133,9 +133,29 @@ export const competitions: Competition[] = [
   { id: 67, name: "Strategize 2.0", organiser: "GLIM Chennai", result: "R1", month: "October", team: t("Pooja Karwa, Sreenithi, Samriddhi"), host: "campus", type: "case" },
   { id: 68, name: "Decode-Encode", organiser: "GLIM Chennai", result: "3RD", month: "October", team: t("Pooja Karwa, Anant"), host: "campus", type: "other", place: 3 },
   { id: 69, name: "Veditum", organiser: "GIM Goa", result: "R1", month: "October", team: t("Anant"), host: "bschool", type: "case" },
-  { id: 70, name: "prAIyaan 4.0", organiser: "GIM Goa", result: "R2", month: "October", team: t("Anant, Viraj"), host: "bschool", type: "case" },
+  { id: 70, name: "prAIyaan 4.0", organiser: "GIM Goa", result: "FINALS", month: "October", team: t("Anant, Viraj"), host: "bschool", type: "case" },
   { id: 71, name: "Chrysalis 9.0", organiser: "GIM Goa", result: "R2", month: "October", team: t("Anant, Puneet"), host: "bschool", type: "case" },
   { id: 72, name: "Nivesh", organiser: "GIM Goa", result: "R2", month: "October", team: t("Anant, Aparajita"), host: "bschool", type: "case" },
   { id: 73, name: "Market Masters", organiser: "NIT Raipur", result: "FINALS", month: "November", team: t("Herold, Akshit"), host: "premier", type: "case" },
-  { id: 74, name: "Global Case Masters 2026", organiser: "IMT Ghaziabad", result: "R1", month: "November", team: t("Akshit"), host: "bschool", type: "case" },
+  { id: 74, name: "Global Case Masters 2026", organiser: "IMT Ghaziabad", result: "FINALS", month: "November", team: t("Akshit, Puneet"), host: "bschool", type: "case" },
+  { id: 75, name: "KPI Bid-Off 2.0", organiser: "GLIM Chennai", result: "FINALS", month: "November", team: t("Ayan Ray, Ayan Sinha"), host: "campus", type: "case" },
+  { id: 76, name: "HDFC Aspire", organiser: "HDFC Bank", result: "R1", month: "November", team: t("Viraj Sheth, Siddarth"), host: "corporate", type: "case" },
+  { id: 77, name: "Recast", organiser: "IMT Ghaziabad", result: "R2", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 78, name: "Social Blueprint", organiser: "IMT Ghaziabad", result: "R2", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 79, name: "Blame Game", organiser: "IMT Ghaziabad", result: "R2", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 80, name: "Succession", organiser: "IMT Ghaziabad", result: "R2", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 81, name: "Data Doyen", organiser: "IMT Ghaziabad", result: "R2", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 82, name: "Finnacle", organiser: "IMT Ghaziabad", result: "R2", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 83, name: "Operationale", organiser: "IMT Ghaziabad", result: "R2", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 84, name: "Prevent", organiser: "IMT Ghaziabad", result: "FINALS", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 85, name: "Markwars", organiser: "IMT Ghaziabad", result: "R2", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 86, name: "Vantage", organiser: "IMT Ghaziabad", result: "FINALS", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 87, name: "Wealthwise", organiser: "IMT Ghaziabad", result: "R2", month: "November", team: t("Manoj, Akshit, Samruddhi"), host: "bschool", type: "case" },
+  { id: 88, name: "Policy whitepaper submission", organiser: "IIM Udaipur", result: "FINALS", month: "November", team: t("Akshit, Abhinav Shaji"), host: "premier", type: "case" },
+  { id: 89, name: "Markagon'26", organiser: "IMI New Delhi", result: "R2", month: "December", team: t("Oindrella"), host: "bschool", type: "case" },
+  { id: 90, name: "Casequest", organiser: "TAPMI", result: "R2", month: "December", team: t("Manoj, Akshit"), host: "bschool", type: "case" },
+  { id: 91, name: "Casecade", organiser: "TAPMI", result: "R2", month: "December", team: t("Manoj, Akshit"), host: "bschool", type: "case" },
+  { id: 92, name: "Mosaic", organiser: "TAPMI", result: "R2", month: "December", team: t("Ayan Ray, Ayan Sinha"), host: "bschool", type: "case" },
+  { id: 93, name: "Concordia", organiser: "TAPMI", result: "R2", month: "December", team: t("Rahin, Chaitanya"), host: "bschool", type: "case" },
+  { id: 94, name: "Global Strategic Labyrinth", organiser: "TAPMI", result: "R2", month: "December", team: t("Chaitanya, Puneet, Abhinav Sharma"), host: "bschool", type: "case" },
 ];
