@@ -448,3 +448,10 @@ h1, h2, h3 { text-wrap: balance; }
 @keyframes lp-float { 0%,100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-10px) rotate(.4deg); } }
 .lp-stat { animation: exp-pop .8s cubic-bezier(.3,1.6,.5,1) both; animation-timeline: view(); animation-range: entry 15% cover 35%; }
 @media (prefers-reduced-motion: reduce) { .lp-frame, .lp-stat { animation: none !important; } }
+
+/* Hridayam Pulse panel */
+.hp-dots > span { animation: hp-dot .5s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes hp-dot { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+.hp-bar { transform-origin: 0 50%; animation: hp-grow 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
+@keyframes hp-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .hp-dots > span, .hp-bar { animation: none !important; } }
