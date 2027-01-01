@@ -321,10 +321,10 @@ export const creditRisk = {
 export const hridayam = {
   id: "hridayam",
   title: "Hridayam Pulse",
-  kind: "Health-policy case · AI-assisted ECG screening for heart failure",
-  ownership: "Team leader · Shaastra Endeavour, IIT Madras",
+  kind: "Case competition · AI-assisted ECG screening for heart failure",
+  ownership: "Team leader · Round 2 qualifier · Shaastra, IIT Madras",
   blurb:
-    "Can AI read the heart's pump from the ECG every PHC already takes? A state-wide plan to find adults with EF ≤35% across 1,000 primary health centres without overwhelming 20 district hospitals: who to screen, how the AI stays doctor-supervised, how it is proven locally, what it costs and how it rolls out.",
+    "Our Round 2 entry at the Shaastra Endeavour case competition, IIT Madras. Can AI read the heart's pump from the ECG every PHC already takes? A state-wide plan to find adults with EF ≤35% across 1,000 primary health centres without overwhelming 20 district hospitals: who to screen, how the AI stays doctor-supervised, how it is proven locally, what it costs and how it rolls out.",
   team: ["Ritam Dhara (team leader)", "Chaitanya Vatsyayan", "Puneet Sharma", "Romit Banerjee"],
   teamName: "The Mountain of the Moon",
   headline: { costCr: 22.1, perEcg: 246, perConfirmed: 5740, perTreated: 7175, confirmed: 38556 },
