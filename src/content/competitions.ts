@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// COMPETITION RECORD — source: CASE_COMPS.xlsx (Sheet1, Dec 2026 update), 94 entries, plus Hridayam Pulse (entry 95, added from Ritam's message, Jan 2027).
+// COMPETITION RECORD — source: CASE_COMPS.xlsx (Sheet1, Dec 2026 update), 94 entries.
 // Names, teammates, results, organisers and months are copied from the sheet
 // (capitalisation tidied only). `host` and `type` are CLASSIFICATIONS added for
 // the dashboard, not columns in the sheet; change any that are wrong.
@@ -158,5 +158,4 @@ export const competitions: Competition[] = [
   { id: 92, name: "Mosaic", organiser: "TAPMI", result: "R2", month: "December", team: t("Ayan Ray, Ayan Sinha"), host: "bschool", type: "case" },
   { id: 93, name: "Concordia", organiser: "TAPMI", result: "R2", month: "December", team: t("Rahin, Chaitanya"), host: "bschool", type: "case" },
   { id: 94, name: "Global Strategic Labyrinth", organiser: "TAPMI", result: "R2", month: "December", team: t("Chaitanya, Puneet, Abhinav Sharma"), host: "bschool", type: "case" },
-  { id: 95, name: "Hridayam Pulse (Shaastra Endeavour)", organiser: "Shaastra, IIT Madras", result: "R2", month: "December", team: t("Chaitanya, Puneet, Romit"), host: "premier", type: "case" },
 ];
