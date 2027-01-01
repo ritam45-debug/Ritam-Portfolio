@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { ArrowRight, Download, ExternalLink, FileBarChart2, FileText, Gauge, LayoutDashboard, MonitorPlay, Presentation } from "lucide-react";
-import { blueStar, creditRisk, eternal, fadm, hridayam, pidilite } from "../content/work";
+import { blueStar, creditRisk, eternal, fadm, pidilite } from "../content/work";
 import summaryImg from "../assets/bluestar-summary.jpg";
 import eternalImg from "../assets/eternal-summary.jpg";
 import pidiliteImg from "../assets/pidilite-summary.jpg";
 import creditImg from "../assets/credit-risk-summary.jpg";
-import hridayamImg from "../assets/hridayam-cover.jpg";
 import coverImg from "../assets/fadm/slide-06.jpg";
 import { SectionHeader } from "./ui";
 import { Segmented, spotMove } from "./work/shared";
@@ -14,16 +13,10 @@ import { FadmPanel } from "./work/FadmPanel";
 import { EternalPanel } from "./work/EternalPanel";
 import { PidilitePanel } from "./work/PidilitePanel";
 import { CreditRiskPanel } from "./work/CreditRiskPanel";
-import { HridayamPanel } from "./work/HridayamPanel";
 
 const base = import.meta.env.BASE_URL;
 type Project = { id: string; title: string; kind: string; ownership: string; blurb: string; img: string; icon: typeof FileBarChart2; imgPos: string; pdf: string; pdfLabel: string; portrait: boolean; app?: boolean };
 const PROJECTS: Project[] = [
-  {
-    id: hridayam.id, title: hridayam.title, kind: hridayam.kind, ownership: hridayam.ownership, blurb: hridayam.blurb,
-    img: hridayamImg, icon: Presentation, imgPos: "object-center",
-    pdf: `${base}files/Hridayam-Pulse-Deck-Mountain-of-the-Moon.pdf`, pdfLabel: "12-slide case deck · PDF · 2 MB", portrait: false,
-  },
   {
     id: creditRisk.id, title: creditRisk.title, kind: creditRisk.kind, ownership: creditRisk.ownership, blurb: creditRisk.blurb,
     img: creditImg, icon: Gauge, imgPos: "object-top",
@@ -70,7 +63,7 @@ export function Work() {
           id="work-h"
           code="§ 03 · Projects"
           title="Finance, analytics and strategy work"
-          lede="Six pieces of work, each shown as a live dashboard alongside the original file or app. Pick a project, switch between the dashboard and the original, and hover any chart for exact figures."
+          lede="Five pieces of work, each shown as a live dashboard alongside the original file or app. Pick a project, switch between the dashboard and the original, and hover any chart for exact figures."
         />
 
         <div role="tablist" aria-label="Projects" className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
@@ -126,7 +119,7 @@ export function Work() {
           </div>
 
           {view === "dashboard" ? (
-            [<HridayamPanel key="h" />, <CreditRiskPanel key="c" />, <PidilitePanel key="p" />, <BlueStarPanel key="b" />, <EternalPanel key="e" />, <FadmPanel key="f" />][active]
+            [<CreditRiskPanel key="c" />, <PidilitePanel key="p" />, <BlueStarPanel key="b" />, <EternalPanel key="e" />, <FadmPanel key="f" />][active]
           ) : (
             <div className="fade-in grid gap-4">
               <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-4">

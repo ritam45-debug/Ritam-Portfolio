@@ -8,6 +8,7 @@ import {
 import { SectionHeader } from "./ui";
 import { spotMove } from "./work/shared";
 import { HallOfFame, specialLabel } from "./HallOfFame";
+import { FeaturedCase } from "./FeaturedCase";
 
 const BANDS: Band[] = ["r1", "r2", "deep", "top"];
 const BAND_COLOR: Record<Band, string> = { r1: "var(--b1)", r2: "var(--b2)", deep: "var(--b3)", top: "var(--b4)" };
@@ -266,6 +267,7 @@ export function CompetitionDashboard() {
             </Panel>
           </div>
         )}
+        <FeaturedCase />
       </div>
     </section>
   );
